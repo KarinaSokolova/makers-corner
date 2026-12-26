@@ -43,6 +43,9 @@
   .pill:hover{border-color:var(--ink)}
   .pill.solid{background:var(--accent);border-color:var(--accent);color:#fff}
   .pill.solid:hover{background:var(--accent-deep)}
+  .coffee-btn{display:inline-flex;border-radius:12px;transition:transform .18s}
+  .coffee-btn:hover{transform:translateY(-1px)}
+  .coffee-btn img{display:block;height:47px;width:auto}
   section{padding:34px 0}
   h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(1.6rem,3.3vw,2.1rem);line-height:1.1;margin-bottom:10px}
   .sec-head{margin-bottom:22px}
@@ -88,15 +91,21 @@
   .code-box code{font-size:1.05rem;font-weight:600;color:var(--ink)}
   .copy-btn{font:inherit;font-size:.85rem;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer}
   .disclose{font-size:.8rem}
-  .lic-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#e1e4e8;border-radius:18px;padding:20px 26px}
-  .lic-row h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.2rem}
-  .lic-row p{color:var(--ink-soft);font-size:.95rem}
+  .lic-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--accent);border-radius:18px;padding:22px 26px}
+  .lic-row h3{font-family:'Fraunces',serif;font-weight:500;font-size:1.2rem;color:#fff}
+  .lic-row p{color:rgba(255,255,255,.8);font-size:.95rem}
+  .lic-row .pill{border-color:#fff}
+  .lic-row .pill:hover{background:var(--accent-soft)}
+  .card .coffee-btn{margin-top:4px}
   /* newsletter */
   .news{background:var(--accent);color:#fff;border-radius:18px;padding:32px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}
   .news h2{color:#fff}
   .news p{color:rgba(255,255,255,.8)}
   .news .pill{background:#fff;color:var(--accent);border-color:#fff}
   .news-note{display:block;margin-top:8px;font-size:.8rem;color:rgba(255,255,255,.65)}
+  /* little stars that follow the mouse (2026-12-26) */
+  .spark{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;line-height:1;font-family:sans-serif;will-change:transform,opacity;animation:spark 900ms ease-out forwards}
+  @keyframes spark{0%{opacity:1;transform:translate(var(--x),var(--y)) scale(1) rotate(0deg)}100%{opacity:0;transform:translate(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy))) scale(.3) rotate(var(--r))}}
   footer{text-align:center;padding:40px 0 56px;margin-top:20px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:.86rem}
   footer a{text-decoration:none;color:var(--ink-soft)}
   footer a:hover{color:var(--ink)}
@@ -132,9 +141,10 @@
     <h1>Maker's corner</h1>
     <p class="lead">I explore what 3D printing can do beyond solid objects: fabric-like pieces, handwriting, delicate patterns. I build my own design tools with AI and share free printables, free tools and how they're made.</p>
     <div class="hero-links">
-      <a class="pill solid" href="https://substack.com/@karinasokolova" target="_blank" rel="noopener">Subscribe to the newsletter</a>
-      <a class="pill" href="https://www.instagram.com/karina_pika/" target="_blank" rel="noopener">Instagram</a>
-      <a class="pill" href="https://memento-club.netlify.app/" target="_blank" rel="noopener">The Memento Mail Club</a>
+      <a class="pill solid" href="https://substack.com/@karinasokolova" target="_blank" rel="noopener">Learn more on Substack</a>
+      <a class="pill" href="https://www.instagram.com/karina_pika/" target="_blank" rel="noopener">Connect on Instagram</a>
+      <a class="pill" href="https://memento-club.netlify.app/" target="_blank" rel="noopener">Join the printed club</a>
+      <a class="coffee-btn" href="https://buymeacoffee.com/karinasokos" target="_blank" rel="noopener"><img src="images/buy-me-a-coffee.png" alt="Buy me a coffee" width="167" height="47"></a>
     </div>
   </div>
 </header>
@@ -328,19 +338,16 @@
   <div class="wrap">
     <div class="sec-head wide">
       <h2>Support me</h2>
-      <p>Everything here is free. If you'd like to help me make more, here are a few ways, most of them free.</p>
     </div>
     <div class="two">
       <div class="card">
-        <span class="tag">Free</span>
         <h3>A few clicks help a lot</h3>
         <ul>
-          <li>Download, like and boost my models on <a href="https://makerworld.com/en/@karina_pika" target="_blank" rel="noopener">MakerWorld</a>: it costs you nothing, and every download, like and boost helps me</li>
-          <li>Share a photo of your print in the comments on MakerWorld</li>
-          <li>Made a remix of my design? Upload it as a new profile</li>
-          <li>Follow me on <a href="https://www.instagram.com/karina_pika/" target="_blank" rel="noopener">Instagram</a> and tag me in your prints</li>
-          <li>Subscribe to my <a href="https://substack.com/@karinasokolova" target="_blank" rel="noopener">newsletter</a></li>
+          <li>Download and boost my models on <a href="https://makerworld.com/en/@karina_pika" target="_blank" rel="noopener">MakerWorld</a>: it costs you nothing, and MakerWorld rewards me with points</li>
+          <li>Share your prints and tag me: it helps my designs reach more people, and I love seeing them actually printed</li>
+          <li>Like and comment on my <a href="https://www.instagram.com/karina_pika/" target="_blank" rel="noopener">posts</a>: it makes them more visible, and your feedback helps me choose what to make next. Don't be shy 🙂</li>
         </ul>
+        <a class="coffee-btn" href="https://buymeacoffee.com/karinasokos" target="_blank" rel="noopener"><img src="images/buy-me-a-coffee.png" alt="Buy me a coffee" width="167" height="47"></a>
       </div>
       <div class="card" id="snapmaker">
         <span class="tag">My printer</span>
@@ -385,6 +392,20 @@
       cb.textContent='Copied!'; setTimeout(function(){ cb.textContent='Copy'; },1600);
     }).catch(function(){ cb.textContent=txt; });
   }); }
+</script>
+<script>
+/* little stars that follow the mouse: only with a mouse, never when the visitor asks for less motion */
+(function(){
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var colours = ['#e0b84f', '#f2c94c', '#d4a5e8', '#8fb0ea', '#f4a7b9'], last = 0;
+  addEventListener('mousemove', function(e){
+    var now = performance.now(); if (now - last < 45) return; last = now;
+    var s = document.createElement('span'); s.className = 'spark'; s.textContent = Math.random() < .7 ? '\u2726' : '\u2727';
+    var size = 8 + Math.random() * 8;
+    s.style.cssText = '--x:' + (e.clientX - size / 2) + 'px;--y:' + (e.clientY - size / 2) + 'px;--dx:' + (Math.random() * 30 - 15) + 'px;--dy:' + (10 + Math.random() * 22) + 'px;--r:' + (Math.random() * 180 - 90) + 'deg;font-size:' + size + 'px;color:' + colours[Math.floor(Math.random() * colours.length)] + ';text-shadow:0 0 6px rgba(240,200,90,.55)';
+    document.body.appendChild(s); setTimeout(function(){ s.remove(); }, 950);
+  }, { passive: true });
+})();
 </script>
 </body>
 </html>
